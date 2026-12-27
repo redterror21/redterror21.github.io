@@ -384,37 +384,40 @@
 
       workExperience: [
         {
-          org: 'Robotics & AI Lab',
-          abbr: 'RA',
-          role: 'Undergraduate Researcher',
-          period: 'May 2025 – Present',
-          description: 'Researching vision-language-action models, closed-loop control, and simulation-to-real pipelines for robotic manipulation.',
-          bullets: [
-            'Built end-to-end simulation and teleoperation benchmarks in ROS 2 and Python.',
-            'Investigated parameter-efficient fine-tuning (LoRA) for low-data embodied control.'
-          ],
-          links: [{ label: 'View Research →', url: '#/research' }]
-        },
-        {
-          org: 'Engineering Systems Project',
-          abbr: 'ES',
-          role: 'ML & Software Engineer',
-          period: 'Jan 2025 – Apr 2025',
-          description: 'Designed and deployed intelligent automation workflows and internal software tooling.',
-          bullets: [
-            'Developed retrieval-augmented pipelines and structured evaluation harnesses.',
-            'Automated CAD/simulation parameter sweeps to accelerate design iteration.'
-          ],
-          links: [{ label: 'View Projects →', url: '#/projects' }]
-        },
-        {
-          org: 'Independent Builder',
-          abbr: 'AA',
-          role: 'Founder & Developer',
-          period: '2024 – Present',
-          description: 'Building open-source AI tools, web apps, and hardware prototypes from concept to deployment.',
+          org: 'CTER Lab, MIED, IIT Roorkee',
+          abbr: 'CTER',
+          logo: './assets/cter-logo.jpeg',
+          role: 'Research Intern · Part-time',
+          location: 'Remote',
+          period: 'Aug 2026 – Present',
+          description: 'Working on developing PINNs for Lagrangian droplets and simulation of liquid-fueled RDEs.',
           bullets: [],
-          links: [{ label: 'GitHub ↗', url: 'https://github.com' }]
+          tags: ['PINNs', 'Lagrangian Droplets', 'Liquid-Fueled RDEs', 'CFD'],
+          links: []
+        },
+        {
+          org: 'ExxonMobil',
+          abbr: 'EM',
+          logo: 'https://en.wikipedia.org/wiki/Special:FilePath/ExxonMobil_Logo.svg',
+          role: 'Engineering Intern – Global Projects',
+          location: 'Bengaluru, Karnataka · On-site',
+          period: 'May 2026 – Jul 2026',
+          description: 'Built Python-based mechanical design automation tools (including hoop-stress tank and pipeline wall-thickness calculators) and ML-powered document surveillance systems for automated engineering compliance verification.',
+          bullets: [],
+          tags: ['Python', 'Machine Learning', 'Design Automation', 'Mechanical Design'],
+          links: []
+        },
+        {
+          org: 'Indian Institute of Science (IISc)',
+          abbr: 'IISc',
+          logo: 'https://en.wikipedia.org/wiki/Special:FilePath/Indian_Institute_of_Science_2019_logo.svg',
+          role: 'Summer Research Intern · Department of Mechanical Engineering',
+          location: 'Greater Bengaluru Area · On-site',
+          period: 'May 2025 – Aug 2025',
+          description: 'Developing Computational Fluid Dynamics (CFD) code for non-Newtonian flows.',
+          bullets: [],
+          tags: ['Python', 'Computational Fluid Dynamics (CFD)'],
+          links: [{ label: 'View Research →', url: '#/research' }]
         }
       ],
 
@@ -435,6 +438,7 @@
         {
           institution: 'National Institute of Technology Karnataka (NITK), Surathkal',
           abbr: 'NITK',
+          logo: 'https://en.wikipedia.org/wiki/Special:FilePath/NITK_Emblem.png?width=200',
           degree: 'B.Tech in Mechanical Engineering',
           period: '2023 – 2027',
           details: 'Coursework & focus areas: Robotics, Control Systems, Dynamics, Machine Learning, and Scientific Computing.'
@@ -976,21 +980,38 @@
               ${workExperience.map(exp => `
                 <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
                   <div class="sm:w-32 shrink-0 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
-                    <div class="w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-sm text-accent-soft">
-                      ${escapeHtml(exp.abbr)}
-                    </div>
+                    ${exp.logo ? `
+                      <div class="w-12 h-12 rounded-lg bg-white/95 border border-borderline p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                        <img
+                          src="${escapeHtml(exp.logo)}"
+                          alt="${escapeHtml(exp.org)} logo"
+                          class="w-full h-full object-contain"
+                          onerror="this.parentElement.className='w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-accent-soft'; this.parentElement.textContent='${escapeHtml(exp.abbr)}';"
+                        />
+                      </div>
+                    ` : `
+                      <div class="w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-sm text-accent-soft">
+                        ${escapeHtml(exp.abbr)}
+                      </div>
+                    `}
                     <span class="text-xs text-zinc-400 font-mono">${escapeHtml(exp.period)}</span>
                   </div>
                   <div class="flex-1 space-y-2">
                     <div>
                       <h3 class="text-[15px] font-semibold text-white">${escapeHtml(exp.org)}</h3>
                       <p class="text-xs sm:text-[13px] font-medium text-accent-soft">${escapeHtml(exp.role)}</p>
+                      ${exp.location ? `<p class="text-xs text-zinc-500 mt-0.5">${escapeHtml(exp.location)}</p>` : ''}
                     </div>
                     <p class="text-sm text-zinc-300 leading-relaxed">${escapeHtml(exp.description)}</p>
                     ${exp.bullets && exp.bullets.length ? `
                       <ul class="list-disc list-inside space-y-1 text-sm text-zinc-400">
                         ${exp.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
                       </ul>
+                    ` : ''}
+                    ${exp.tags && exp.tags.length ? `
+                      <div class="flex flex-wrap gap-1.5 pt-0.5">
+                        ${exp.tags.map(renderTagPill).join('')}
+                      </div>
                     ` : ''}
                     ${exp.links && exp.links.length ? `
                       <div class="pt-1 flex flex-wrap gap-2">
@@ -1039,9 +1060,20 @@
               ${education.map(edu => `
                 <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
                   <div class="sm:w-32 shrink-0 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
-                    <div class="w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-orange-400">
-                      ${escapeHtml(edu.abbr)}
-                    </div>
+                    ${edu.logo ? `
+                      <div class="w-12 h-12 rounded-lg bg-white/95 border border-borderline p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                        <img
+                          src="${escapeHtml(edu.logo)}"
+                          alt="${escapeHtml(edu.institution)} logo"
+                          class="w-full h-full object-contain"
+                          onerror="this.parentElement.className='w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-orange-400'; this.parentElement.textContent='${escapeHtml(edu.abbr)}';"
+                        />
+                      </div>
+                    ` : `
+                      <div class="w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-orange-400">
+                        ${escapeHtml(edu.abbr)}
+                      </div>
+                    `}
                     <span class="text-xs text-zinc-400 font-mono">${escapeHtml(edu.period)}</span>
                   </div>
                   <div class="flex-1 space-y-1">
