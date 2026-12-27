@@ -386,7 +386,8 @@
         {
           org: 'CTER Lab, MIED, IIT Roorkee',
           abbr: 'CTER',
-          logo: './assets/cter-logo.jpg',
+          logo: './assets/cter-logo.jpeg',
+          logoShape: 'wide',
           role: 'Research Intern · Part-time',
           location: 'Remote',
           period: 'Aug 2026 – Present',
@@ -399,6 +400,7 @@
           org: 'ExxonMobil',
           abbr: 'EM',
           logo: 'https://en.wikipedia.org/wiki/Special:FilePath/ExxonMobil_Logo.svg',
+          logoShape: 'wide',
           role: 'Engineering Intern – Global Projects',
           location: 'Bengaluru, Karnataka · On-site',
           period: 'May 2026 – Jul 2026',
@@ -411,6 +413,7 @@
           org: 'Indian Institute of Science (IISc)',
           abbr: 'IISc',
           logo: 'https://en.wikipedia.org/wiki/Special:FilePath/Indian_Institute_of_Science_2019_logo.svg',
+          logoShape: 'square',
           role: 'Summer Research Intern · Department of Mechanical Engineering',
           location: 'Greater Bengaluru Area · On-site',
           period: 'May 2025 – Aug 2025',
@@ -438,7 +441,8 @@
         {
           institution: 'National Institute of Technology Karnataka (NITK), Surathkal',
           abbr: 'NITK',
-          logo: 'https://en.wikipedia.org/wiki/Special:FilePath/NITK_Emblem.png?width=200',
+          logo: 'https://en.wikipedia.org/wiki/Special:FilePath/NITK_Emblem.png?width=512',
+          logoShape: 'square',
           degree: 'B.Tech in Mechanical Engineering',
           period: '2023 – 2027',
           details: 'Coursework & focus areas: Robotics, Control Systems, Dynamics, Machine Learning, and Scientific Computing.'
@@ -979,18 +983,18 @@
             <div class="space-y-7">
               ${workExperience.map(exp => `
                 <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                  <div class="sm:w-32 shrink-0 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                  <div class="sm:w-36 shrink-0 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2.5">
                     ${exp.logo ? `
-                      <div class="w-12 h-12 rounded-lg bg-white/95 border border-borderline p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                      <div class="${exp.logoShape === 'wide' ? 'w-24 h-12 px-2.5 py-1.5' : 'w-16 h-16 p-1.5'} rounded-lg bg-white border border-borderline flex items-center justify-center overflow-hidden shadow-sm">
                         <img
                           src="${escapeHtml(exp.logo)}"
                           alt="${escapeHtml(exp.org)} logo"
                           class="w-full h-full object-contain"
-                          onerror="this.parentElement.className='w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-accent-soft'; this.parentElement.textContent='${escapeHtml(exp.abbr)}';"
+                          onerror="this.parentElement.className='w-14 h-14 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-accent-soft'; this.parentElement.textContent='${escapeHtml(exp.abbr)}';"
                         />
                       </div>
                     ` : `
-                      <div class="w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-sm text-accent-soft">
+                      <div class="w-14 h-14 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-sm text-accent-soft">
                         ${escapeHtml(exp.abbr)}
                       </div>
                     `}
@@ -1059,18 +1063,18 @@
             <div class="space-y-5">
               ${education.map(edu => `
                 <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                  <div class="sm:w-32 shrink-0 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                  <div class="sm:w-36 shrink-0 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2.5">
                     ${edu.logo ? `
-                      <div class="w-12 h-12 rounded-lg bg-white/95 border border-borderline p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                      <div class="${edu.logoShape === 'wide' ? 'w-24 h-12 px-2.5 py-1.5' : 'w-16 h-16 p-1.5'} rounded-lg bg-white border border-borderline flex items-center justify-center overflow-hidden shadow-sm">
                         <img
                           src="${escapeHtml(edu.logo)}"
                           alt="${escapeHtml(edu.institution)} logo"
                           class="w-full h-full object-contain"
-                          onerror="this.parentElement.className='w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-orange-400'; this.parentElement.textContent='${escapeHtml(edu.abbr)}';"
+                          onerror="this.parentElement.className='w-14 h-14 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-orange-400'; this.parentElement.textContent='${escapeHtml(edu.abbr)}';"
                         />
                       </div>
                     ` : `
-                      <div class="w-11 h-11 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-orange-400">
+                      <div class="w-14 h-14 rounded-lg bg-card border border-borderline flex items-center justify-center font-bold text-xs text-orange-400">
                         ${escapeHtml(edu.abbr)}
                       </div>
                     `}
